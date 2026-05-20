@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FitTrack — {% block title %}{% endblock %}</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<div class="app">
+
+  <!-- SIDEBAR -->
+  <div class="sidebar">
+    <div class="sb-logo">
+      <div class="sb-logo-sq">
+        <svg viewBox="0 0 24 24"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
+      </div>
+      <span class="sb-logo-text">FitTrack</span>
+    </div>
+    <nav class="sb-nav">
+      <a href="{{ url_for('dashboard') }}" class="sb-item {% if active_page == 'dashboard' %}active{% endif %}">
+        <div class="sb-dot" style="background:#5a8f2e"></div>Dashboard
+      </a>
+      <a href="{{ url_for('log_workout') }}" class="sb-item {% if active_page == 'log' %}active{% endif %}">
+        <div class="sb-dot" style="background:#2563a8"></div>Log workout
+      </a>
+      <a href="{{ url_for('library') }}" class="sb-item {% if active_page == 'library' %}active{% endif %}">
+        <div class="sb-dot" style="background:#1d9e75"></div>Exercise library
+      </a>
+      <a href="{{ url_for('goals') }}" class="sb-item {% if active_page == 'goals' %}active{% endif %}">
+        <div class="sb-dot" style="background:#b86e00"></div>Goals
+      </a>
+      <a href="{{ url_for('progress') }}" class="sb-item {% if active_page == 'progress' %}active{% endif %}">
+        <div class="sb-dot" style="background:#888780"></div>Progress
+      </a>
+      <a href="{{ url_for('settings') }}" class="sb-item {% if active_page == 'settings' %}active{% endif %}">
+        <div class="sb-dot" style="background:#6b7160"></div>Settings
+      </a>
+      {% if session.get('role') == 'admin' %}
+      <a href="{{ url_for('admin') }}" class="sb-item {% if active_page == 'admin' %}active{% endif %}">
+        <div class="sb-dot" style="background:#5b4bb5"></div>Admin panel
+      </a>
+      {% endif %}
+    </nav>
+    <div class="sb-footer">
+      <div class="sb-avatar">{{ session.get('initials', 'U') }}</div>
+      <div>
+        <div class="sb-user-name">{{ session.get('name', 'User') }}</div>
+        <a href="{{ url_for('logout') }}" class="sb-logout">Log out</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- MAIN CONTENT -->
+  <div class="main">
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% if messages %}
+        {% for category, message in messages %}
+          <div class="alert-{{ category }}">{{ message }}</div>
+        {% endfor %}
+      {% endif %}
+    {% endwith %}
+    {% block content %}{% endblock %}
+  </div>
+
+</div>
+</body>
+</html>

@@ -1,0 +1,62 @@
+{% extends "base.html" %}
+{% block title %}Progress{% endblock %}
+{% block content %}
+
+<div class="page-header">
+  <div class="page-title">Progress</div>
+</div>
+
+<div class="stats-grid">
+  <div class="stat-card">
+    <div class="stat-label">Total workouts</div>
+    <div class="stat-value">{{ stats.total_workouts }}</div>
+    <div class="stat-sub">since joining</div>
+  </div>
+  <div class="stat-card">
+    <div class="stat-label">Total km run</div>
+    <div class="stat-value">{{ stats.total_km }}</div>
+    <div class="stat-sub green">personal best</div>
+  </div>
+  <div class="stat-card">
+    <div class="stat-label">Avg duration</div>
+    <div class="stat-value">{{ stats.avg_duration }} min</div>
+    <div class="stat-sub">per session</div>
+  </div>
+  <div class="stat-card">
+    <div class="stat-label">Best streak</div>
+    <div class="stat-value">{{ stats.best_streak }} days</div>
+    <div class="stat-sub amber">current: {{ stats.current_streak }} days</div>
+  </div>
+</div>
+
+<div class="two-col">
+  <div class="card">
+    <div class="card-title">Monthly activity</div>
+    <div class="bar-chart">
+      {% for month in monthly_data %}
+        <div class="bar-wrap">
+          <div class="bar active" style="height:{{ month.height }}%"></div>
+        </div>
+      {% endfor %}
+    </div>
+    <div class="bar-labels">
+      {% for month in monthly_data %}
+        <div class="bar-label">{{ month.label }}</div>
+      {% endfor %}
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">Personal bests</div>
+    {% for pb in personal_bests %}
+      <div class="pb-row">
+        <div class="w-dot" style="background:{{ pb.color }}"></div>
+        <span class="pb-name">{{ pb.name }}</span>
+        <span class="pb-val">{{ pb.value }}</span>
+        <span class="badge badge-{{ pb.badge_class }}">{{ pb.category }}</span>
+      </div>
+    {% endfor %}
+  </div>
+</div>
+
+{% endblock %}

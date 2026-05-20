@@ -1,0 +1,93 @@
+{% extends "base.html" %}
+{% block title %}Dashboard{% endblock %}
+{% block content %}
+
+<div class="page-header">
+  <div class="page-title">Dashboard</div>
+  <a href="{{ url_for('log_workout') }}" class="btn btn-green">+ Log workout</a>
+</div>
+
+<!-- STATS CARDS -->
+<div class="stats-grid">
+  <div class="stat-card">
+    <div class="stat-label">Workouts this week</div>
+    <div class="stat-value">{{ stats.workouts_week }}</div>
+    <div class="stat-sub green">+1 from last week</div>
+  </div>
+  <div class="stat-card">
+    <div class="stat-label">Calories burned</div>
+    <div class="stat-value">{{ stats.calories }}</div>
+    <div class="stat-sub">of 2,800 goal</div>
+  </div>
+  <div class="stat-card">
+    <div class="stat-label">Active minutes</div>
+    <div class="stat-value">{{ stats.minutes }}</div>
+    <div class="stat-sub green">150 min target met</div>
+  </div>
+  <div class="stat-card">
+    <div class="stat-label">Current streak</div>
+    <div class="stat-value">{{ stats.streak }} days</div>
+    <div class="stat-sub amber">Keep it up!</div>
+  </div>
+</div>
+
+<!-- CHARTS AND GOALS -->
+<div class="two-col">
+  <div class="card">
+    <div class="card-title">Weekly activity</div>
+    <div class="bar-chart">
+      {% for day in weekly_activity %}
+        <div class="bar-wrap">
+          <div class="bar {{ 'active' if day.worked_out else 'rest' }}" style="height:{{ day.height }}%"></div>
+        </div>
+      {% endfor %}
+    </div>
+    <div class="bar-labels">
+      <div class="bar-label">Mon</div>
+      <div class="bar-label">Tue</div>
+      <div class="bar-label">Wed</div>
+      <div class="bar-label">Thu</div>
+      <div class="bar-label">Fri</div>
+      <div class="bar-label">Sat</div>
+      <div class="bar-label">Sun</div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">Active goals</div>
+    <div class="goals-list">
+      {% for goal in active_goals %}
+        <div class="goal-item">
+          <div class="goal-header">
+            <span class="goal-name">{{ goal.name }}</span>
+            <span class="goal-pct">{{ goal.pct }}%</span>
+          </div>
+          <div class="progress-track">
+            <div class="progress-fill" style="width:{{ goal.pct }}%;background:{{ goal.color }}"></div>
+          </div>
+        </div>
+      {% endfor %}
+    </div>
+  </div>
+</div>
+
+<!-- RECENT WORKOUTS -->
+<div class="card">
+  <div class="card-title">Recent workouts</div>
+  <div class="workout-list">
+    {% for w in recent_workouts %}
+      <div class="workout-row">
+        <div class="w-dot" style="background:{{ w.color }}"></div>
+        <span class="w-name">{{ w.name }}</span>
+        <span class="w-meta">{{ w.duration }} min · {{ w.date_display }}</span>
+        <span class="badge badge-{{ w.badge_class }}">{{ w.category }}</span>
+      </div>
+    {% else %}
+      <div style="color:var(--text-3);font-size:13px;padding:12px 0">
+        No workouts yet. <a href="{{ url_for('log_workout') }}" style="color:var(--green)">Log your first workout!</a>
+      </div>
+    {% endfor %}
+  </div>
+</div>
+
+{% endblock %}

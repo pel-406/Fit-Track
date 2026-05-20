@@ -1,0 +1,76 @@
+{% extends "base.html" %}
+{% block title %}Log Workout{% endblock %}
+{% block content %}
+
+<div class="page-header">
+  <div style="display:flex;align-items:center;gap:12px">
+    <a href="{{ url_for('dashboard') }}" class="btn btn-outline btn-sm">← Back</a>
+    <div class="page-title">Log workout</div>
+  </div>
+</div>
+
+<div class="form-page">
+  <form method="POST" action="{{ url_for('log_workout') }}">
+
+    <div class="form-group">
+      <label class="form-label">Workout name</label>
+      <input class="form-input" type="text" name="name" placeholder="e.g. Morning run" required>
+    </div>
+
+    <div class="form-row">
+      <div class="form-group">
+        <label class="form-label">Date</label>
+        <input class="form-input" type="date" name="date" value="{{ today }}">
+      </div>
+      <div class="form-group">
+        <label class="form-label">Duration (mins)</label>
+        <input class="form-input" type="number" name="duration" placeholder="30" min="1">
+      </div>
+    </div>
+
+    <div class="form-row">
+      <div class="form-group">
+        <label class="form-label">Category</label>
+        <select class="form-input" name="category">
+          <option>Cardio</option>
+          <option>Strength</option>
+          <option>Flexibility</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Calories burned</label>
+        <input class="form-input" type="number" name="calories" placeholder="320" min="0">
+      </div>
+    </div>
+
+    <div class="form-section-title">Exercise</div>
+    <div class="form-group">
+      <label class="form-label">Exercise name</label>
+      <input class="form-input" type="text" name="exercise" placeholder="e.g. Running, Bench press">
+    </div>
+
+    <div class="form-row">
+      <div class="form-group">
+        <label class="form-label">Sets (optional)</label>
+        <input class="form-input" type="number" name="sets" placeholder="3" min="0">
+      </div>
+      <div class="form-group">
+        <label class="form-label">Reps (optional)</label>
+        <input class="form-input" type="number" name="reps" placeholder="12" min="0">
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label class="form-label">Notes (optional)</label>
+      <textarea class="form-input" name="notes" rows="3" placeholder="How did the session go?"></textarea>
+    </div>
+
+    <div class="btn-row">
+      <a href="{{ url_for('dashboard') }}" class="btn btn-outline">Cancel</a>
+      <button type="submit" class="btn btn-green" style="flex:1">Save workout</button>
+    </div>
+
+  </form>
+</div>
+
+{% endblock %}

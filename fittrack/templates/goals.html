@@ -1,0 +1,59 @@
+{% extends "base.html" %}
+{% block title %}Goals{% endblock %}
+{% block content %}
+
+<div class="page-header">
+  <div class="page-title">My goals</div>
+  <button class="btn btn-green" onclick="document.getElementById('goal-modal').style.display='flex'">+ New goal</button>
+</div>
+
+<!-- GOALS LIST -->
+{% for goal in goals %}
+<div class="goal-card">
+  <div class="goal-card-header">
+    <span class="goal-card-name">{{ goal.name }}</span>
+    <span class="badge badge-{{ 'blue' if goal.status == 'Completed' else 'green' }}">{{ goal.status }}</span>
+  </div>
+  <div class="progress-track" style="margin-bottom:6px">
+    <div class="progress-fill" style="width:{{ goal.pct }}%;background:{{ goal.color }}"></div>
+  </div>
+  <div class="goal-card-meta">{{ goal.current }} {{ goal.unit }} done · {{ goal.remaining }} {{ goal.unit }} remaining · Due {{ goal.due }}</div>
+</div>
+{% else %}
+<div class="card" style="text-align:center;padding:40px;color:var(--text-3)">
+  No goals set yet. Click "New goal" to get started!
+</div>
+{% endfor %}
+
+<!-- NEW GOAL MODAL -->
+<div id="goal-modal" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,.4);align-items:center;justify-content:center;z-index:200">
+  <div style="background:white;border-radius:20px;padding:28px;width:100%;max-width:440px;box-shadow:0 8px 24px rgba(0,0,0,.15)">
+    <div style="font-size:18px;font-weight:700;margin-bottom:20px">Set a new goal</div>
+    <form method="POST" action="{{ url_for('add_goal') }}">
+      <div class="form-group">
+        <label class="form-label">Goal name</label>
+        <input class="form-input" type="text" name="name" placeholder="e.g. Run 20 km / week" required>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label class="form-label">Target value</label>
+          <input class="form-input" type="number" name="target" placeholder="20" step="0.1" required>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Unit</label>
+          <input class="form-input" type="text" name="unit" placeholder="km, kg, steps">
+        </div>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Due date</label>
+        <input class="form-input" type="date" name="due_date">
+      </div>
+      <div style="display:flex;gap:10px;margin-top:20px;justify-content:flex-end">
+        <button type="button" class="btn btn-outline" onclick="document.getElementById('goal-modal').style.display='none'">Cancel</button>
+        <button type="submit" class="btn btn-green">Set goal</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+{% endblock %}

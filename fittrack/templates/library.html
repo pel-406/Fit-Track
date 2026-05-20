@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+{% block title %}Exercise Library{% endblock %}
+{% block content %}
+
+<div class="page-header">
+  <div class="page-title">Exercise library</div>
+</div>
+
+<form method="GET" action="{{ url_for('library') }}" style="display:inline">
+  <input class="search-input" type="text" name="search" placeholder="Search exercises..." value="{{ search }}">
+</form>
+
+<div class="filter-pills">
+  <a href="{{ url_for('library') }}" class="pill {{ 'active' if not category }}">All</a>
+  <a href="{{ url_for('library', category='Cardio') }}" class="pill {{ 'active' if category == 'Cardio' }}">Cardio</a>
+  <a href="{{ url_for('library', category='Strength') }}" class="pill {{ 'active' if category == 'Strength' }}">Strength</a>
+  <a href="{{ url_for('library', category='Flexibility') }}" class="pill {{ 'active' if category == 'Flexibility' }}">Flexibility</a>
+  <a href="{{ url_for('library', category='Balance') }}" class="pill {{ 'active' if category == 'Balance' }}">Balance</a>
+</div>
+
+{% for ex in exercises %}
+<div class="ex-card">
+  <div class="ex-icon" style="background:{{ ex.icon_bg }}">{{ ex.icon }}</div>
+  <div style="flex:1">
+    <div class="ex-name-text">{{ ex.name }}</div>
+    <div class="ex-muscle">{{ ex.muscle }}</div>
+  </div>
+  <span class="badge badge-{{ ex.badge_class }}">{{ ex.category }}</span>
+</div>
+{% else %}
+<div class="card" style="text-align:center;padding:40px;color:var(--text-3)">
+  No exercises found matching your search.
+</div>
+{% endfor %}
+
+{% endblock %}

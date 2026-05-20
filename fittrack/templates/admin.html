@@ -1,0 +1,100 @@
+{% extends "base.html" %}
+{% block title %}Admin Panel{% endblock %}
+{% block content %}
+
+<!-- ADMIN TOP BAR -->
+<div class="admin-topbar">
+  <div class="admin-topbar-title">
+    <div class="sb-logo-sq" style="width:26px;height:26px;border-radius:6px">
+      <svg viewBox="0 0 24 24" style="width:14px;height:14px;fill:white"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
+    </div>
+    FitTrack — Admin panel
+  </div>
+  <a href="{{ url_for('dashboard') }}" class="btn btn-outline btn-sm">Back to app</a>
+</div>
+
+<!-- ADMIN STATS -->
+<div class="stats-grid" style="margin-bottom:24px">
+  <div class="stat-card">
+    <div class="stat-label">Total users</div>
+    <div class="stat-value">{{ admin_stats.total_users }}</div>
+    <div class="stat-sub green">registered accounts</div>
+  </div>
+  <div class="stat-card">
+    <div class="stat-label">Total exercises</div>
+    <div class="stat-value">{{ admin_stats.total_exercises }}</div>
+    <div class="stat-sub">in library</div>
+  </div>
+  <div class="stat-card">
+    <div class="stat-label">Workouts logged</div>
+    <div class="stat-value">{{ admin_stats.total_workouts }}</div>
+    <div class="stat-sub">all time</div>
+  </div>
+  <div class="stat-card">
+    <div class="stat-label">Total goals</div>
+    <div class="stat-value">{{ admin_stats.total_goals }}</div>
+    <div class="stat-sub">set by users</div>
+  </div>
+</div>
+
+<!-- USER MANAGEMENT -->
+<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px">
+  <div style="font-size:15px;font-weight:700">User management</div>
+  <button class="btn btn-green btn-sm">+ Add user</button>
+</div>
+<div style="border-radius:14px;overflow:hidden;margin-bottom:24px;border:1px solid var(--border)">
+  <table class="data-table">
+    <thead>
+      <tr><th>Name</th><th>Email</th><th>Role</th><th>Action</th></tr>
+    </thead>
+    <tbody>
+      {% for user in users %}
+      <tr>
+        <td>{{ user.name }}</td>
+        <td style="color:var(--text-2)">{{ user.email }}</td>
+        <td>
+          <span class="badge badge-{{ 'purple' if user.role == 'admin' else 'red' if user.role == 'banned' else 'green' }}">
+            {{ user.role|capitalize }}
+          </span>
+        </td>
+        <td>
+          {% if user.role == 'banned' %}
+            <a href="{{ url_for('restore_user', user_id=user.id) }}" class="action-link">Restore</a>
+          {% else %}
+            <a href="{{ url_for('ban_user', user_id=user.id) }}" class="action-link">Ban</a>
+          {% endif %}
+        </td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+
+<!-- EXERCISE MANAGEMENT -->
+<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px">
+  <div style="font-size:15px;font-weight:700">Exercise management</div>
+  <button class="btn btn-green btn-sm">+ Add exercise</button>
+</div>
+<div style="border-radius:14px;overflow:hidden;border:1px solid var(--border)">
+  <table class="data-table">
+    <thead>
+      <tr><th>Exercise name</th><th>Category</th><th>Muscle group</th><th>Action</th></tr>
+    </thead>
+    <tbody>
+      {% for ex in exercises %}
+      <tr>
+        <td>{{ ex.name }}</td>
+        <td>
+          <span class="badge badge-{{ 'green' if ex.category == 'Cardio' else 'blue' if ex.category == 'Strength' else 'amber' }}">
+            {{ ex.category }}
+          </span>
+        </td>
+        <td style="color:var(--text-2)">{{ ex.muscle_group }}</td>
+        <td><span class="action-link">Edit</span></td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+
+{% endblock %}
